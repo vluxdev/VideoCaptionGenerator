@@ -18,47 +18,47 @@ Automatically transcribe and burn subtitles into videos using OpenAI Whisper —
 
 ## 🛠️ Setup
 
-### 1. Siapkan folder di Google Drive
+### 1. Prepare your Google Drive folder
 
-Buat struktur folder berikut di **MyDrive**:
+Create the following folder structure under **MyDrive**:
 
 ```
 MyDrive/
 └── Whisper/
-    ├── video/        ← taruh video input di sini
-    ├── caption/      ← file .ass subtitle (auto-generated)
-    └── output/       ← video hasil akhir dengan subtitle
+    ├── video/        ← put your input videos here
+    ├── caption/      ← .ass subtitle files (auto-generated)
+    └── output/       ← final videos with burned-in subtitles
 ```
 
-> Folder `caption/` dan `output/` akan dibuat otomatis saat notebook dijalankan.
+> `caption/` and `output/` folders are created automatically when the notebook runs.
 
-### 2. Masukkan video
+### 2. Add your videos
 
-Taruh video yang ingin ditambahkan caption ke folder `MyDrive/Whisper/video/`.
+Place the videos you want to caption into `MyDrive/Whisper/video/`.
 
-### 3. Buka notebook di Google Colab
+### 3. Open the notebook in Google Colab
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
 
-Upload file `GenerateCaption.ipynb` ke Google Colab.
+Upload `GenerateCaption.ipynb` to Google Colab.
 
-### 4. Pilih runtime GPU
+### 4. Select a GPU runtime
 
 `Runtime → Change runtime type → T4 GPU` → Save
 
-### 5. Jalankan notebook
+### 5. Run the notebook
 
-`Runtime → Run all` — notebook akan otomatis:
+`Runtime → Run all` — the notebook will automatically:
 - Install dependencies (`stable-ts`, `ffmpeg`)
 - Mount Google Drive
-- Proses semua video di folder `video/`
-- Simpan hasil ke folder `output/`
+- Process all videos in the `video/` folder
+- Save the results to the `output/` folder
 
-### 6. Ambil hasil
+### 6. Get your results
 
-Video dengan subtitle sudah tersedia di `MyDrive/Whisper/output/`.
+The captioned videos are available in `MyDrive/Whisper/output/`.
 
-> ⚠️ **Setelah selesai, matikan sesi Colab** via `Runtime → Disconnect and delete runtime` agar kuota GPU gratis tidak terpakai sia-sia.
+> ⚠️ **When done, end your Colab session** via `Runtime → Disconnect and delete runtime` to avoid wasting free GPU quota.
 
 ## ⚙️ Configuration
 
@@ -77,7 +77,7 @@ language = 'id'                               # language code, e.g. 'en', 'id', 
 | `medium` | Slow | Great | ~5 GB |
 | `large` | Slowest | Best | ~10 GB |
 
-> 💡 **100% Gratis** — menggunakan Google Colab free tier (GPU T4) dan Google Drive. Tidak perlu bayar apapun.
+> 💡 **100% Free** — runs on the Google Colab free tier (T4 GPU) with Google Drive storage. No payment required.
 
 ## 🧰 Tech Stack
 
